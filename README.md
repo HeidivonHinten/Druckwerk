@@ -32,7 +32,7 @@ Genau deshalb gehört DruckWerk jetzt der Community: **Bitte helft mit, daraus e
 
 ## Stand und Historie
 
-- Aktuell: Android 2.10.16, Windows-Desktop 1.8.15 (persönliche Anycubic-Max-App, Seitenaufbau als perfekt befunden).
+- Aktuell: Android 2.10.17, Windows-Desktop 1.8.16 (persönliche Anycubic-Max-App, Seitenaufbau als perfekt befunden).
 - Frühere Etappen mit KI und allen Druckern sind als Releases dokumentiert (siehe `HISTORY.md`), damit gute Ideen nicht verloren gehen.
 - Bekannte Grenzen stehen offen in `ROADMAP.md`.
 
@@ -79,7 +79,7 @@ That is exactly why DruckWerk now belongs to the community: **please help turn i
 
 ### Status and history
 
-- Current: Android 2.10.16, Windows desktop 1.8.15.
+- Current: Android 2.10.17, Windows desktop 1.8.16.
 - Earlier stages with AI and all printers are documented as releases (see `HISTORY.md`) so good ideas are not lost.
 - Known limits are listed openly in `ROADMAP.md`.
 
