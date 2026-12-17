@@ -1,6 +1,6 @@
 # Historie / History
 
-Alle guten Versionen bleiben erhalten – auch die mit KI und allen Druckern. Die Etappen sind im Release [Alle Frühversionen](https://github.com/HeidivonHinten/Druckwerk/releases/tag/fruehversionen) veröffentlicht, die aktuelle Version ist [2.10.17 / Desktop 1.8.16](https://github.com/HeidivonHinten/Druckwerk/releases/tag/v2.10.17). Reihenfolge:
+Alle guten Versionen bleiben erhalten – auch die mit KI und allen Druckern. Die Etappen sind im Release [Alle Frühversionen](https://github.com/HeidivonHinten/Druckwerk/releases/tag/Fr%C3%BChversionen) veröffentlicht, die aktuelle Version ist [2.10.17 / Desktop 1.8.16](https://github.com/HeidivonHinten/Druckwerk/releases/tag/v2.10.17). Reihenfolge:
 
 | Etappe | Android / Desktop | Bedeutung |
 |---|---|---|
