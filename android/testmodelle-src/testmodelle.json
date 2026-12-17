@@ -1,0 +1,62 @@
+{
+ "01_xyz-wuerfel_20x20x20.stl": {
+  "title": "XYZ-Würfel (Kalibrierung)",
+  "desc": "20×20×20 mm Würfel mit X/Y/Z – Achsen und Maßhaltigkeit prüfen. Anleitung: Würfel messen (Soll 20,0 mm je Achse). X zeigt nach vorne, Y zur Seite, Z nach oben. Abweichung je Achse notieren, erst dann Schritte/mm oder Fluss ändern.",
+  "tags": "xyz wuerfel cube kalibrierung achsen masshaltigkeit testmodell calibration"
+ },
+ "02_testboot_eigen_60x31x48.stl": {
+  "title": "Testboot (eigenes Modell)",
+  "desc": "Eigenes Testboot 60×31×48 mm statt Benchy: Rumpf, Kabine, Schornstein, Überhang. Anleitung: Eigenes Testboot (kein Benchy). Achte auf Bug-Überhang, Kabinendach (Brücke), Schornstein (Kühlung) und saubere Wände. Ohne Stützen drucken, 0,2 mm Schichten.",
+  "tags": "testboot benchy boot schiff testmodell ueberhang bruecke kuehlung"
+ },
+ "03_temperaturturm_30x36x48.stl": {
+  "title": "Temperaturturm",
+  "desc": "Turm 30×30 mm, 6 Stufen à 8 mm – beste Düsentemperatur finden. Anleitung: Im Slicer je Stufe die Düsentemperatur ändern (z. B. unten heiß, nach oben je 5 °C weniger). Stufe mit saubersten Brücken/Überhängen und wenig Fäden wählen.",
+  "tags": "temperaturturm temperature tower temperatur kalibrierung testmodell"
+ },
+ "04_retraction-test_zwei-tuerme_50x10x30.stl": {
+  "title": "Retraction-Test (zwei Türme)",
+  "desc": "Zwei Türme 10×10×30 mm, Abstand 40 mm – Rückzug einstellen. Anleitung: Zwischen den Türmen dürfen keine Fäden sein. Rückzugslänge/-geschwindigkeit in kleinen Schritten ändern, bis es sauber ist – nicht zu viel, sonst Lücken.",
+  "tags": "retraction rueckzug stringing faeden testmodell kalibrierung"
+ },
+ "05_bruecken-test_52x52x25.stl": {
+  "title": "Brücken-Test",
+  "desc": "52×52×25 mm, Brücken mit 10/20/30/40 mm Spannweite – Kühlung prüfen. Anleitung: Ohne Stützen drucken. Die längste saubere Brücke (kaum Durchhang) zeigt, ob Kühlung und Brücken-Fördermenge passen. Spannweiten: 10/20/30/40 mm.",
+  "tags": "bruecken bridge spannweite kuehlung testmodell"
+ },
+ "06_ueberhang-test_57x25x40.stl": {
+  "title": "Überhang-Test",
+  "desc": "57×25×40 mm, Stufen mit 30/40/50/60/70° Überhang – Grenze ohne Stützen finden. Anleitung: Ohne Stützen drucken. Die steilste noch saubere Stufe (30/40/50/60/70°) ist deine Überhang-Grenze für dieses Filament und diese Kühlung.",
+  "tags": "ueberhang overhang winkel testmodell kuehlung"
+ },
+ "07_toleranz-test_80x44x14.stl": {
+  "title": "Toleranz-Test (Löcher + Stifte)",
+  "desc": "Platte 80×32×4 mm, Löcher Ø 5,0–5,8 mm plus Ø-5-Stifte – Passung prüfen. Anleitung: Ø-5-Stift in die Löcher stecken (5,0/5,2/5,4/5,6/5,8 mm). Das kleinste Loch, das leicht geht, ist dein Spiel für Steckverbindungen mit diesem Filament.",
+  "tags": "toleranz passung loch stift clearance testmodell"
+ },
+ "08_erste-schicht-test_60x60x0-6.stl": {
+  "title": "Erste-Schicht-Test",
+  "desc": "Platte 60×60×0,6 mm – Z-Versatz und Bett-Haftung prüfen. Anleitung: Platte muss glatt und geschlossen sein, Linien leicht verschmolzen. Rau/geriffelt = Düse zu nah, Lücken oder lose Linien = Düse zu weit weg.",
+  "tags": "erste schicht first layer z-offset bett haftung testmodell"
+ },
+ "09_flow-test_offener-wuerfel_30x30x30.stl": {
+  "title": "Flow-Test (offener Würfel)",
+  "desc": "Offener Würfel 30×30×30 mm – Wandstärke messen, Fluss einstellen. Anleitung: Mit 1 Wand und 0 % Füllung drucken, Wand mit Messschieber messen. Soll = Linienbreite (z. B. 0,45 mm). Fluss-Verhältnis entsprechend anpassen.",
+  "tags": "flow fluss foerdermenge wuerfel wandstaerke testmodell kalibrierung"
+ },
+ "10_pressure-advance-test_80x40x4.stl": {
+  "title": "Pressure-Advance-Test (Eckenmuster)",
+  "desc": "Platte 80×40 mm mit Zickzack-Linien – Ecken ohne Beulen finden. Anleitung: Mit mehreren Pressure-Advance-Werten drucken (z. B. 0,00–0,08). Beste Ecken: scharf, ohne Beule und ohne Lücke nach der Ecke.",
+  "tags": "pressure advance druckvorlauf ecken testmodell kalibrierung pa"
+ },
+ "11_stringing-test_vier-spitzen_46x46x30.stl": {
+  "title": "Stringing-Test (vier Spitzen)",
+  "desc": "Vier Spitzen Ø 5 mm, 30 mm hoch, Abstand 40 mm – Fäden prüfen. Anleitung: Zwischen den Spitzen dürfen keine Fäden hängen. Hilft: Rückzug, etwas weniger Temperatur, trockenes Filament. Nur eine Sache auf einmal ändern.",
+  "tags": "stringing faeden spitzen retraction testmodell"
+ },
+ "12_masshaltigkeit_50x30x15.stl": {
+  "title": "Maßhaltigkeit (Stufen + Loch)",
+  "desc": "Block 50×30 mm, Stufen 5/10/15 mm, Loch Ø 10 mm – Maße prüfen. Anleitung: Länge 50, Breite 30, Stufen 5/10/15 mm und Loch Ø 10 mm nachmessen. Abweichungen zeigen, ob Achsen, Fluss oder Loch-Kompensation angepasst werden müssen.",
+  "tags": "masshaltigkeit dimension stufen loch messen testmodell kalibrierung"
+ }
+}

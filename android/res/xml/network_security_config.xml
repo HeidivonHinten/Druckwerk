@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Klartext-HTTP nur im Heimnetz: LAN-Handshake mit dem Drucker und
+     Home Assistant zuhause (private IP/.local). Die App selbst lässt
+     http nur zu Heimnetz-Adressen zu (HaLogic); Home Assistant von
+     fern und die Anycubic Cloud laufen ausschließlich über HTTPS. Die Web-Oberfläche lädt
+     nur lokale Assets und keine entfernten Seiten. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
