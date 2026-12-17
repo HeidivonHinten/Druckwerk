@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>DruckWerk Desktop 1.8.15</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="original">
+<aside id="sidebar">
+  <div class="brand"><img src="../../assets/icon.png" alt=""><div>
+    <div class="brand-name">DruckWerk</div>
+    <div class="brand-sub" id="brand-sub">Desktop · 3D-Drucken, slicen und steuern</div>
+  </div></div>
+  <nav id="nav">
+    <button data-view="start" class="nav-main active">🏠 <span>Start</span></button>
+    <div class="nav-group" data-menu-group="bibliothek"><button type="button" class="nav-group-head" data-nav-group="bibliothek" aria-expanded="false" aria-controls="nav-panel-bibliothek"><span>📚 Bibliothek</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-panel" id="nav-panel-bibliothek" hidden>
+      <button type="button" data-view="bibliothek" class="nav-sub">Alle</button>
+      <button type="button" data-view="favoriten" class="nav-sub">★ Favoriten</button>
+      <button type="button" data-view="import" class="nav-sub">⬆ Importieren</button>
+      <button type="button" data-view="verlauf" class="nav-sub">Verlauf</button>
+    </div></div>
+    <div class="nav-group" data-menu-group="slicen"><button type="button" class="nav-group-head" data-nav-group="slicen" aria-expanded="false" aria-controls="nav-panel-slicen"><span>⚙️ Slicen</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-panel" id="nav-panel-slicen" hidden>
+      <button type="button" data-view="slicer" class="nav-sub">Schneller Slicer</button>
+      <button type="button" data-view="waehlen" class="nav-sub">Alle 525 Einstellungen</button>
+      <button type="button" data-view="original" class="nav-sub">Slicer auswählen</button>
+      <button type="button" data-view="gcode" class="nav-sub">G-Code</button>
+      <button type="button" data-view="testdrucke" class="nav-sub">◎ Testdrucke (XYZ-Würfel)</button>
+    </div></div>
+    <div class="nav-group" data-menu-group="teile"><button type="button" class="nav-group-head" data-nav-group="teile" aria-expanded="false" aria-controls="nav-panel-teile"><span>🧩 Modell erstellen</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-panel" id="nav-panel-teile" hidden>
+      <button type="button" data-view="generator" class="nav-sub">Generator</button>
+      <button type="button" data-view="baukasten" class="nav-sub">Baukasten</button>
+    </div></div>
+    <div class="nav-group" data-menu-group="modelle"><button type="button" class="nav-group-head" data-nav-group="modelle" aria-expanded="false" aria-controls="nav-panel-modelle"><span>🌐 Modell suchen</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-panel" id="nav-panel-modelle" hidden>
+      <button type="button" data-view="modelle" class="nav-sub">Plattformen</button>
+      <button type="button" data-view="modelle-verlauf" class="nav-sub">Verlauf</button>
+    </div></div>
+    <div class="nav-group" data-menu-group="server"><button type="button" class="nav-group-head" data-nav-group="server" aria-expanded="false" aria-controls="nav-panel-server"><span>🌐 Server</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-panel" id="nav-panel-server" hidden>
+      <button type="button" data-view="handy" class="nav-sub">📱 Handy</button>
+      <button type="button" data-view="sync" class="nav-sub">🔄 Sync PC↔Handy</button>
+      <button type="button" data-view="server" class="nav-sub">🖥️ PC</button>
+    </div></div>
+    <div class="nav-group" data-menu-group="drucker"><button type="button" class="nav-group-head" data-nav-group="drucker" aria-expanded="false" aria-controls="nav-panel-drucker"><span>🖨️ Drucker</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-panel" id="nav-panel-drucker" hidden>
+      <button type="button" data-view="drucker" class="nav-sub">Drucker-Menü</button>
+      <button type="button" data-view="drucker-ha" class="nav-sub">Kamera / Vorheizen</button>
+      <button type="button" data-view="drucker-test" class="nav-sub">Drucken</button>
+      <button type="button" data-view="drucker-anycubic" class="nav-sub">Anycubic</button>
+      <button type="button" data-view="drucker-offline" class="nav-sub">Ohne Verbindung</button>
+    </div></div>
+    <div class="nav-group" data-menu-group="mehr"><button type="button" class="nav-group-head" data-nav-group="mehr" aria-expanded="false" aria-controls="nav-panel-mehr"><span>☰ Mehr</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-panel" id="nav-panel-mehr" hidden>
+      <button type="button" data-view="filament" class="nav-sub">Filament-Spulen</button>
+      <button type="button" data-view="einstellungen" class="nav-sub">Einstellungen</button>
+      <button type="button" data-view="handbuch" class="nav-sub">Handbuch</button>
+      <button type="button" data-view="about" class="nav-sub">Über die App</button>
+    </div></div>
+  </nav>
+  <div class="side-foot">
+    <label>Design <select id="theme-sel">
+      <option value="original" selected>Original</option><option value="hell">Hell</option>
+      <option value="dunkel">Dunkel</option></select></label>
+    <label>Sprache <select id="lang-sel">
+      <option value="system">Systemsprache</option>
+      <option value="de" selected>Deutsch</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="it">Italiano</option>
+      <option value="pl">Polski</option>
+      <option value="nl">Nederlands</option>
+      <option value="tr">Türkçe</option>
+    </select></label>
+    <div class="version" id="version">DruckWerk Desktop 1.8.15</div>
+  </div>
+</aside>
+<main id="main"><div id="view">
+  <h1>Willkommen bei DruckWerk</h1>
+  <p class="sub">Wird geladen …</p>
+</div></main>
+<div id="toast"></div>
+<div id="onboarding" class="overlay" hidden><div class="sheet" id="onboarding-sheet"></div></div>
+<script src="shared/modes.js"></script>
+<script src="shared/i18n.js"></script>
+<script src="shared/slicer-presets.js"></script>
+<script src="shared/generator.js"></script>
+<script src="shared/slicer.js"></script>
+<script src="shared/catalog.js"></script>
+<script src="shared/my-profiles.js"></script>
+<script src="shared/settings-catalog.js"></script>
+<script src="shared/settings-labels-de.js"></script>
+<script src="shared/manual.js"></script>
+<script src="ui-state.js"></script>
+<script src="app.js"></script>
+<script>
+/* Start-Wächter: Hauptbereich darf nie leer bleiben, auch wenn ein
+   Skript oben fehlschlägt. Zeigt dann eine freundliche Meldung. */
+setTimeout(function () {
+  var v = document.getElementById('view');
+  var nav = document.querySelectorAll('#nav button');
+  if (v && (!window.__dwBooted || !v.textContent.trim() || nav.length === 0)) {
+    v.innerHTML = '<h1>Willkommen bei DruckWerk</h1>' +
+      '<p class="sub">Der Start hat nicht geklappt. Deine Dateien sind unverändert – ' +
+      'bitte App schließen und erneut öffnen.</p>' +
+      '<button class="btn" onclick="location.reload()">Erneut versuchen</button>';
+  }
+}, 6000);
+</script>
+</body>
+</html>
