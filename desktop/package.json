@@ -1,0 +1,17 @@
+{
+  "name": "druckwerk-desktop",
+  "version": "1.8.15",
+  "description": "DruckWerk Desktop – des Nutzers persönliche App, nur Anycubic (Kobra S1 Combo, Kobra 3 V2, i3 Mega S)",
+  "main": "src/main.js",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/test.js && node tests/test-library-contrast.js && node tests/test-catalog.js && node tests/test-menu.js && node tests/test-ui-state.js && node tests/test-back.js && node tests/test-my-profiles.js && node tests/test-slicer-ui.js && node tests/test-sync-ha-perf.js && node tests/test-sync-cross.js && node tests/test-ha-diagnose.js && node tests/test-ha-status.js && node tests/test-labels-testmodels.js && node tests/test-ha-discovery.js && node tests/test-ha-controls-camera.js && node tests/test-ha-payload-heat.js && node tests/test-anycubic-platforms.js && node tests/test-ha-roles-1811.js && node tests/test-audit-1812.js && node tests/test-confirm-1814.js && node tests/test-gcode-anycubic-1815.js",
+    "smoke:paste": "electron tests/smoke-paste.js",
+    "pack:win": "electron-packager . DruckWerk --platform=win32 --arch=x64 --out=dist --overwrite --icon=assets/icon.ico --app-version=1.8.15 --ignore='^/dist' --ignore='^/tests'"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "@electron/packager": "^18.3.6"
+  }
+}
