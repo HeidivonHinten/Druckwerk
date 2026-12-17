@@ -30,6 +30,11 @@ Die Erkenntnis nach dem Bauen: **Ohne jeden Drucker selbst testen zu können, ka
 
 Genau deshalb gehört DruckWerk jetzt der Community: **Bitte helft mit, daraus etwas zu machen, das am Ende für alle Drucker läuft.** Wer einen anderen Drucker hat, kann ihn testen, Profile und Anbindungen beitragen und Fehler mit Screenshots melden. So wächst DruckWerk ehrlich – getestet statt geraten.
 
+## Downloads
+
+- [Aktuelle Version: DruckWerk 2.10.17 / Desktop 1.8.16](https://github.com/HeidivonHinten/Druckwerk/releases/tag/v2.10.17)
+- [Alle Frühversionen](https://github.com/HeidivonHinten/Druckwerk/releases/tag/fruehversionen) – unfertige Entwicklungsstände von v1.2.1 bis v2.10.17, Nutzung auf eigene Verantwortung. Reihenfolge und Inhalt aller Etappen stehen in [HISTORY.md](HISTORY.md). 
+
 ## Stand und Historie
 
 - Aktuell: Android 2.10.17, Windows-Desktop 1.8.16 (persönliche Anycubic-Max-App, Seitenaufbau als perfekt befunden).
