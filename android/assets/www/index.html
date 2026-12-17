@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>DruckWerk</title>
+<script>try{var t=JSON.parse(localStorage.getItem('druckarchiv.theme')||'"original"');
+document.documentElement.dataset.theme=
+['original','hell','dunkel'].indexOf(t)>=0?t:'original';}catch(e){
+document.documentElement.dataset.theme='original';}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="menu-btn" type="button" aria-label="Menü öffnen"
+  aria-haspopup="true" aria-expanded="false" aria-controls="drawer">☰</button>
+<div id="drawer-backdrop" hidden></div>
+<aside id="drawer" aria-label="Hauptmenü" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="drawer-brand"><img class="app-icon" src="icon.png" alt=""><div class="drawer-title">DruckWerk</div></div>
+    <div class="drawer-sub">3D-Drucken, slicen und steuern</div>
+    <div class="drawer-version">Version 2.10.16 · Android 16</div>
+  </div>
+  <nav class="drawer-nav drawer-groups" aria-label="Navigation">
+    <button type="button" class="drawer-main" data-drawer-nav="#/"><span class="drawer-icon">⌂</span><span class="drawer-label">Start</span></button>
+
+    <div class="drawer-group" data-menu-group="bibliothek">
+      <button type="button" class="drawer-group-head" data-drawer-group="bibliothek" aria-expanded="false" aria-controls="drawer-panel-bibliothek"><span class="drawer-icon">▦</span><span class="drawer-label">Bibliothek</span><span class="drawer-chevron" aria-hidden="true">›</span></button>
+      <div class="drawer-panel" id="drawer-panel-bibliothek" hidden>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/bibliothek"><span class="drawer-icon">▦</span><span class="drawer-label">Alle</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/fav"><span class="drawer-icon">★</span><span class="drawer-label">Favoriten</span></button>
+        <button type="button" class="drawer-sub" data-drawer-action="import"><span class="drawer-icon">⬆</span><span class="drawer-label">Importieren</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/verlauf" data-menu-level="normal"><span class="drawer-icon">≣</span><span class="drawer-label">Verlauf</span></button>
+      </div>
+    </div>
+
+    <div class="drawer-group" data-menu-group="slicen">
+      <button type="button" class="drawer-group-head" data-drawer-group="slicen" aria-expanded="false" aria-controls="drawer-panel-slicen"><span class="drawer-icon">⚙</span><span class="drawer-label">Slicen</span><span class="drawer-chevron" aria-hidden="true">›</span></button>
+      <div class="drawer-panel" id="drawer-panel-slicen" hidden>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/slicer-schnell"><span class="drawer-icon">⚡</span><span class="drawer-label">Schneller Slicer</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/slicer-alle"><span class="drawer-icon">🎛</span><span class="drawer-label">Alle 525 Einstellungen</span></button>
+        <details class="known-slicers"><summary>Slicer auswählen</summary>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/slicer-waehlen/anycubic"><span class="drawer-icon">↳</span><span class="drawer-label">Anycubic</span></button>
+        </details>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/gcode"><span class="drawer-icon">≣</span><span class="drawer-label">G-Code</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/testdrucke"><span class="drawer-icon">🧪</span><span class="drawer-label">Testdrucke · XYZ-Würfel</span></button>
+      </div>
+    </div>
+
+    <div class="drawer-group" data-menu-group="teile">
+      <button type="button" class="drawer-group-head" data-drawer-group="teile" aria-expanded="false" aria-controls="drawer-panel-teile"><span class="drawer-icon">✚</span><span class="drawer-label">Modell erstellen</span><span class="drawer-chevron" aria-hidden="true">›</span></button>
+      <div class="drawer-panel" id="drawer-panel-teile" hidden>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/generator"><span class="drawer-icon">🧩</span><span class="drawer-label">Generator</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/generator/baukasten" data-menu-level="maximal"><span class="drawer-icon">🧱</span><span class="drawer-label">Baukasten</span></button>
+      </div>
+    </div>
+
+    <div class="drawer-group" data-menu-group="modelle">
+      <button type="button" class="drawer-group-head" data-drawer-group="modelle" aria-expanded="false" aria-controls="drawer-panel-modelle"><span class="drawer-icon">🔎</span><span class="drawer-label">Modell suchen</span><span class="drawer-chevron" aria-hidden="true">›</span></button>
+      <div class="drawer-panel" id="drawer-panel-modelle" hidden>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/finden"><span class="drawer-icon">🌐</span><span class="drawer-label">Plattformen</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/finden/verlauf" data-menu-level="normal"><span class="drawer-icon">≣</span><span class="drawer-label">Verlauf</span></button>
+      </div>
+    </div>
+
+    <div class="drawer-group" data-menu-group="server">
+      <button type="button" class="drawer-group-head" data-drawer-group="server" aria-expanded="false" aria-controls="drawer-panel-server"><span class="drawer-icon">🌐</span><span class="drawer-label">Server</span><span class="drawer-chevron" aria-hidden="true">›</span></button>
+      <div class="drawer-panel" id="drawer-panel-server" hidden>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/server/handy"><span class="drawer-icon">📱</span><span class="drawer-label">Handy</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/server/pc" data-menu-level="experte"><span class="drawer-icon">🖥</span><span class="drawer-label">PC</span></button>
+      </div>
+    </div>
+
+    <div class="drawer-group" data-menu-group="drucker">
+      <button type="button" class="drawer-group-head" data-drawer-group="drucker" aria-expanded="false" aria-controls="drawer-panel-drucker"><span class="drawer-icon">🖨</span><span class="drawer-label">Drucker</span><span class="drawer-chevron" aria-hidden="true">›</span></button>
+      <div class="drawer-panel" id="drawer-panel-drucker" hidden>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/printers/status"><span class="drawer-icon">●</span><span class="drawer-label">Status</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/homeassistant"><span class="drawer-icon">🏠</span><span class="drawer-label">Home Assistant</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/printers/anycubic" data-menu-level="experte"><span class="drawer-icon">🖨</span><span class="drawer-label">Anycubic</span></button>
+      </div>
+    </div>
+
+    <div class="drawer-group" data-menu-group="mehr">
+      <button type="button" class="drawer-group-head" data-drawer-group="mehr" aria-expanded="false" aria-controls="drawer-panel-mehr"><span class="drawer-icon">☰</span><span class="drawer-label">Mehr</span><span class="drawer-chevron" aria-hidden="true">›</span></button>
+      <div class="drawer-panel" id="drawer-panel-mehr" hidden>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/sicherung" data-menu-level="normal"><span class="drawer-icon">⛨</span><span class="drawer-label">Sicherung</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/mehr" data-menu-level="normal"><span class="drawer-icon">☰</span><span class="drawer-label">Alles anzeigen</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/einstellungen"><span class="drawer-icon">⚙</span><span class="drawer-label">Einstellungen</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/handbuch"><span class="drawer-icon">📖</span><span class="drawer-label">Handbuch</span></button>
+        <button type="button" class="drawer-sub" data-drawer-nav="#/einstellungen/about" data-menu-level="normal"><span class="drawer-icon">ℹ</span><span class="drawer-label">Über die App</span></button>
+      </div>
+    </div>
+  </nav>
+</aside>
+<main id="app"></main>
+<script src="models.js"></script>
+<script src="parser.js"></script>
+<script src="printers.js"></script>
+<script src="slicer-presets.js"></script>
+<script src="settings-catalog.js"></script>
+<script src="personal-profiles.js"></script>
+<script src="slicer.js"></script>
+<script src="library.js"></script>
+<script src="plate.js"></script>
+<script src="ha.js"></script>
+<script src="generator.js"></script>
+<script src="catalog.js"></script>
+<script src="server.js"></script>
+<script src="manual.js"></script>
+<script src="i18n.js"></script>
+<script src="modes.js"></script>
+<script src="easy.js"></script>
+<script src="ui-state.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
