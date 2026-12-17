@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="de.oskar.druckarchiv"
+    android:versionCode="57"
+    android:versionName="2.10.16">
+
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36" />
+
+    <!-- Drucker-Verbindung: Cloud per HTTPS (offizielle Seite), LAN im Heimnetz
+         (Status, Upload, Drucksteuerung nur nach Bestätigung in der App).
+         Kein Hintergrund-Polling; Netzwerk nur bei geöffneter Drucker-Ansicht
+         bzw. auf Antippen von „Aktualisieren“. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Etappe C: Druck-Meldungen (fertig/pausiert/Fehler). Wird nur
+         angefragt, wenn Nutzer Meldungen in der App einschaltet. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Lokaler Server (nur Heimnetz): standardmäßig AUS, kein Dienst,
+         kein Autostart, kein WakeLock ohne ausdrückliches Einschalten
+         in den Einstellungen (schwache Handys bleiben unbelastet).
+         FOREGROUND_SERVICE + SPECIAL_USE für den nutzergestarteten
+         Server-Dienst mit Benachrichtigung/Stopp-Knopf (dataSync
+         hätte ein 6-Stunden-Limit und keinen Boot-Start).
+         RECEIVE_BOOT_COMPLETED nur für den optionalen Autostart,
+         WAKE_LOCK nur wenn Nutzer „Handy wach halten“ einschaltet.
+         ACCESS_WIFI_STATE wird nicht gebraucht: WLAN-IP/-Erkennung
+         läuft über Netzwerkschnittstellen + ACCESS_NETWORK_STATE. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:label="DruckWerk"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:allowBackup="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:extractNativeLibs="true"
+        android:enableOnBackInvokedCallback="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Modellplattform makerworld: eigener Prozess, eigene
+             WebView-Sitzung/Cookies nur für diese Plattform. -->
+        <activity
+            android:name=".PlatformBrowserActivity$MakerWorldBrowserActivity"
+            android:exported="false"
+            android:process=":platform_makerworld"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Modellplattform printables: eigener Prozess, eigene
+             WebView-Sitzung/Cookies nur für diese Plattform. -->
+        <activity
+            android:name=".PlatformBrowserActivity$PrintablesBrowserActivity"
+            android:exported="false"
+            android:process=":platform_printables"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Modellplattform thingiverse: eigener Prozess, eigene
+             WebView-Sitzung/Cookies nur für diese Plattform. -->
+        <activity
+            android:name=".PlatformBrowserActivity$ThingiverseBrowserActivity"
+            android:exported="false"
+            android:process=":platform_thingiverse"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Modellplattform myminifactory: eigener Prozess, eigene
+             WebView-Sitzung/Cookies nur für diese Plattform. -->
+        <activity
+            android:name=".PlatformBrowserActivity$MyMiniFactoryBrowserActivity"
+            android:exported="false"
+            android:process=":platform_myminifactory"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Modellplattform cults3d: eigener Prozess, eigene
+             WebView-Sitzung/Cookies nur für diese Plattform. -->
+        <activity
+            android:name=".PlatformBrowserActivity$Cults3dBrowserActivity"
+            android:exported="false"
+            android:process=":platform_cults3d"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Modellplattform thangs: eigener Prozess, eigene
+             WebView-Sitzung/Cookies nur für diese Plattform. -->
+        <activity
+            android:name=".PlatformBrowserActivity$ThangsBrowserActivity"
+            android:exported="false"
+            android:process=":platform_thangs"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Modellplattform grabcad: eigener Prozess, eigene
+             WebView-Sitzung/Cookies nur für diese Plattform. -->
+        <activity
+            android:name=".PlatformBrowserActivity$GrabCadBrowserActivity"
+            android:exported="false"
+            android:process=":platform_grabcad"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+
+        <!-- Begrenzter Hintergrund-Check für Druck-Meldungen, nur wenn
+             Nutzer ihn einschaltet (alle 15 Min., endet nach dem Druck). -->
+        <service
+            android:name=".HaWatchJobService"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Lokaler Heimnetz-Server: läuft nur nach ausdrücklichem
+             Einschalten, mit Benachrichtigung + Stopp-Knopf. -->
+        <service
+            android:name=".LocalServerService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Vom Nutzer eingeschalteter lokaler Heimnetz-Server für die eigene Druckbibliothek (nur WLAN, PIN-Schutz, Stopp in der Benachrichtigung)" />
+        </service>
+
+        <!-- Optionaler Autostart des lokalen Servers nach Neustart /
+             App-Update; tut nichts, solange Server/Autostart nicht
+             ausdrücklich eingeschaltet sind. -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="de.oskar.druckarchiv.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

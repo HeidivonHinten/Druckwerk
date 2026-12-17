@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+tools/
+*.apk
+*.zip
+*.jks
+*.pass
+*.key
+*.pem
+.env
+keystore.*
+personal-profiles.js
+my-profiles.js
