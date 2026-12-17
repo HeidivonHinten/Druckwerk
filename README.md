@@ -33,7 +33,7 @@ Genau deshalb gehört DruckWerk jetzt der Community: **Bitte helft mit, daraus e
 ## Downloads
 
 - [Aktuelle Version: DruckWerk 2.10.17 / Desktop 1.8.16](https://github.com/HeidivonHinten/Druckwerk/releases/tag/v2.10.17)
-- [Alle Frühversionen](https://github.com/HeidivonHinten/Druckwerk/releases/tag/fruehversionen) – unfertige Entwicklungsstände von v1.2.1 bis v2.10.17, Nutzung auf eigene Verantwortung. Reihenfolge und Inhalt aller Etappen stehen in [HISTORY.md](HISTORY.md). 
+- [Alle Frühversionen](https://github.com/HeidivonHinten/Druckwerk/releases/tag/Fr%C3%BChversionen) – unfertige Entwicklungsstände von v1.2.1 bis v2.10.17, Nutzung auf eigene Verantwortung. Reihenfolge und Inhalt aller Etappen stehen in [HISTORY.md](HISTORY.md). 
 
 ## Stand und Historie
 
